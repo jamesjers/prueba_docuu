@@ -16,9 +16,23 @@ class OrderController extends Controller
     public function index(Request $request): JsonResponse
     {
         $perPage = $request->input('per_page', 10);
-        
-        $orders = Order::orderBy('created_at', 'desc')
-            ->paginate($perPage);
+        $query = Order::query();
+
+        // Filtros opcionales para validación de duplicados
+        if ($request->has('client_name')) {
+            $query->where('client_name', $request->input('client_name'));
+        }
+
+        if ($request->has('delivery_date')) {
+            $query->where('delivery_date', $request->input('delivery_date'));
+        }
+
+        // Excluir ID específico al editar
+        if ($request->has('exclude_id')) {
+            $query->where('id', '!=', $request->input('exclude_id'));
+        }
+
+        $orders = $query->orderBy('created_at', 'desc')->paginate($perPage);
 
         return response()->json([
             'data' => $orders->items(),
