@@ -3,10 +3,12 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, switchMap, throwError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
+import { UiService } from '../services/ui.service';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   const router = inject(Router);
+  const ui = inject(UiService);
 
   // Agregar token a las peticiones a la API (excepto login)
   // Soporta tanto URLs absolutas como relativas
@@ -35,7 +37,9 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         // No intentar refresh en endpoints de auth/logout o auth/me
         if (req.url.includes('/auth/logout') || req.url.includes('/auth/me')) {
           // Limpiar autenticación y redirigir al login
-          authService.logout().subscribe();
+          authService.logout().subscribe(() => {
+            ui.alert({ title: 'Sesión expirada', text: 'Vuelve a iniciar sesión.', icon: 'warning' });
+          });
           return throwError(() => error);
         }
 
@@ -56,12 +60,18 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
           }),
           catchError(() => {
             // Si el refresh falla, limpiar autenticación
-            authService.logout().subscribe();
+            authService.logout().subscribe(() => {
+              ui.alert({ title: 'Sesión expirada', text: 'Vuelve a iniciar sesión.', icon: 'warning' });
+            });
             return throwError(() => error);
           })
         );
       }
 
+      // Para otros errores globales, mostrar notificación suave
+      if (error.status >= 500) {
+        ui.toast({ title: 'Error del servidor', icon: 'error' });
+      }
       return throwError(() => error);
     })
   );

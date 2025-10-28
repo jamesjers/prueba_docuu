@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
+import { UiService } from '../../services/ui.service';
 
 @Component({
   selector: 'app-login',
@@ -19,7 +20,8 @@ export class LoginComponent {
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private ui: UiService
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -42,6 +44,7 @@ export class LoginComponent {
       this.authService.login(credentials).subscribe({
         next: (response) => {
           this.isLoading.set(false);
+          this.ui.toast({ title: 'Bienvenido', icon: 'success' });
           this.router.navigate(['/orders']);
         },
         error: (error) => {
@@ -53,10 +56,12 @@ export class LoginComponent {
           } else {
             this.errorMessage.set('Ocurrió un error al iniciar sesión. Por favor, intente nuevamente.');
           }
+          this.ui.alert({ title: 'Error de acceso', text: this.errorMessage() ?? '', icon: 'error' });
         }
       });
     } else {
       this.errorMessage.set('Por favor, complete todos los campos correctamente.');
+      this.ui.alert({ title: 'Formulario inválido', text: this.errorMessage() ?? '', icon: 'warning' });
     }
   }
 }

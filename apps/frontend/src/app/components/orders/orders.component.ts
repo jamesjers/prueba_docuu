@@ -3,6 +3,7 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../services/auth.service';
+import { UiService } from '../../services/ui.service';
 
 export interface Order {
   id: number;
@@ -32,7 +33,8 @@ export class OrdersComponent implements OnInit {
   constructor(
     private http: HttpClient,
     public authService: AuthService,
-    private router: Router
+    private router: Router,
+    private ui: UiService
   ) {}
 
   ngOnInit() {
@@ -68,26 +70,32 @@ export class OrdersComponent implements OnInit {
   }
 
   createOrder() {
-    // TODO: Implementar modal o navegación para crear orden
-    alert('Funcionalidad de creación de orden próximamente');
+    this.ui.alert({ title: 'Próximamente', text: 'Funcionalidad de creación de orden.', icon: 'info' });
   }
 
   editOrder(order: Order) {
-    // TODO: Implementar modal o navegación para editar orden
-    alert(`Editar orden: ${order.order_number}`);
+    this.ui.alert({ title: 'Próximamente', text: `Editar orden: ${order.order_number}`, icon: 'info' });
   }
 
-  deleteOrder(order: Order) {
-    if (confirm(`¿Está seguro de eliminar la orden ${order.order_number}?`)) {
-      this.http.delete(`${this.backendUrl}/api/orders/${order.id}`).subscribe({
-        next: () => {
-          this.loadOrders();
-        },
-        error: (error) => {
-          alert('Error al eliminar la orden');
-        }
-      });
-    }
+  async deleteOrder(order: Order) {
+    const confirmed = await this.ui.confirm({
+      title: 'Eliminar orden',
+      text: `¿Está seguro de eliminar la orden ${order.order_number}?`,
+      icon: 'warning',
+      confirmButtonText: 'Eliminar',
+      cancelButtonText: 'Cancelar',
+    });
+    if (!confirmed) return;
+
+    this.http.delete(`${this.backendUrl}/api/orders/${order.id}`).subscribe({
+      next: () => {
+        this.ui.toast({ title: 'Orden eliminada', icon: 'success' });
+        this.loadOrders();
+      },
+      error: () => {
+        this.ui.alert({ title: 'Error', text: 'Error al eliminar la orden', icon: 'error' });
+      }
+    });
   }
 
   logout() {

@@ -59,13 +59,13 @@ export class AuthService {
   /**
    * Iniciar sesión
    */
-  login(credentials: LoginRequest): Observable<AuthResponse> {
+  login(credentials: LoginRequest): Observable<any> {
     const loginUrl = `${this.backendUrl}/api/auth/login`;
     
-    return this.http.post<AuthResponse>(loginUrl, credentials).pipe(
+    return this.http.post<any>(loginUrl, credentials).pipe(
       tap({
         next: (response) => {
-          if (response.status === 'success' && response.data.access_token) {
+          if (response.success && response.data.access_token) {
             this.setAuthData(response.data.access_token, response.data.user);
           }
         }
@@ -104,12 +104,12 @@ export class AuthService {
   /**
    * Obtener información del usuario actual
    */
-  getCurrentUser(): Observable<AuthResponse> {
-    return this.http.get<AuthResponse>(`${this.backendUrl}/api/auth/me`).pipe(
+  getCurrentUser(): Observable<any> {
+    return this.http.get<any>(`${this.backendUrl}/api/auth/me`).pipe(
       tap(response => {
-        if (response.status === 'success' && response.data.user) {
+        if (response.success && response.data) {
           // Actualizar usuario sin cambiar el token
-          this.currentUserSignal.set(response.data.user);
+          this.currentUserSignal.set(response.data);
         }
       })
     );
@@ -121,10 +121,10 @@ export class AuthService {
   refreshToken(): Observable<void> {
     this.isRefreshingSignal.set(true);
 
-    return this.http.post<AuthResponse>(`${this.backendUrl}/api/auth/refresh`, {}).pipe(
+    return this.http.post<any>(`${this.backendUrl}/api/auth/refresh`, {}).pipe(
       tap({
         next: (response) => {
-          if (response.status === 'success' && response.data.access_token) {
+          if (response.success && response.data.access_token) {
             this.setAuthData(response.data.access_token, response.data.user);
           }
           this.isRefreshingSignal.set(false);
