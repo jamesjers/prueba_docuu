@@ -7,6 +7,10 @@ apps/backend/TESTS_RESULTS.md
 apps/backend/REQUISITOS_CUMPLIDOS.md
 apps/backend/PROTECCION_RUTAS.md
 apps/backend/TESTS_FINALES.md
+apps/frontend/IMPLEMENTACION_FRONTEND.md
+apps/frontend/REQUISITOS_CUMPLIDOS.md
+apps/frontend/RESUMEN_IMPLEMENTACION.md
+apps/frontend/GUIA_USO.md
 
 # Node modules
 node_modules/
