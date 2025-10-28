@@ -1,0 +1,11 @@
+{
+    "name": "backend",
+    "private": true,
+    "scripts": {
+        "dev": "php artisan serve --host=127.0.0.1 --port=8000",
+        "build": "php artisan optimize",
+        "lint": "echo \"(opcional: phpstan/php-cs-fixer)\"",
+        "test": "php artisan test"
+    }
+}
+  
