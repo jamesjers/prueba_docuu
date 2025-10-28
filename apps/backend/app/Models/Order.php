@@ -10,27 +10,13 @@ class Order extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
-        'title',
+        'client_name',
         'description',
-        'quantity',
-        'file_path',
         'status',
-        'due_date',
-        'cost',
-        'notes',
+        'delivery_date',
     ];
 
     protected $casts = [
-        'due_date' => 'date',
-        'cost' => 'decimal:2',
+        'delivery_date' => 'date',
     ];
-
-    /**
-     * Get the user that owns the order
-     */
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
 }
