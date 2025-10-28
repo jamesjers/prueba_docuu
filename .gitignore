@@ -1,6 +1,13 @@
 # Archivo de instalación (documentación)
 instalacion.md
 
+# Documentación de implementación
+apps/backend/IMPLEMENTACION.md
+apps/backend/TESTS_RESULTS.md
+apps/backend/REQUISITOS_CUMPLIDOS.md
+apps/backend/PROTECCION_RUTAS.md
+apps/backend/TESTS_FINALES.md
+
 # Node modules
 node_modules/
 
