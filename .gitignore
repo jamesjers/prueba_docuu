@@ -28,6 +28,10 @@ apps/backend/**/*.md
 apps/frontend/*.md
 apps/frontend/**/*.md
 
+# Excepciones: Incluir archivos de instalación
+!apps/backend/README_INSTALACION_WINDOWS.md
+!apps/frontend/README_INSTALACION_WINDOWS.md
+
 
 # Archivo temporal
 tatus
