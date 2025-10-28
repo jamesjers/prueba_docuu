@@ -75,6 +75,8 @@ class AuthController extends Controller
                     'message' => 'Credenciales inválidas'
                 ], 401);
             }
+            
+            $user = JWTAuth::user();
         } catch (JWTException $e) {
             return response()->json([
                 'success' => false,
@@ -86,9 +88,10 @@ class AuthController extends Controller
             'success' => true,
             'message' => 'Login exitoso',
             'data' => [
-                'token' => $token,
+                'access_token' => $token,
                 'token_type' => 'bearer',
-                'expires_in' => config('jwt.ttl') * 60
+                'expires_in' => config('jwt.ttl') * 60,
+                'user' => $user
             ]
         ]);
     }
@@ -147,14 +150,16 @@ class AuthController extends Controller
     {
         try {
             $token = JWTAuth::refresh(JWTAuth::getToken());
+            $user = JWTAuth::user();
 
             return response()->json([
                 'success' => true,
                 'message' => 'Token refrescado',
                 'data' => [
-                    'token' => $token,
+                    'access_token' => $token,
                     'token_type' => 'bearer',
-                    'expires_in' => config('jwt.ttl') * 60
+                    'expires_in' => config('jwt.ttl') * 60,
+                    'user' => $user
                 ]
             ]);
         } catch (JWTException $e) {
