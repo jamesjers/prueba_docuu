@@ -1,0 +1,32 @@
+# Archivo de instalación (documentación)
+instalacion.md
+
+# Node modules
+node_modules/
+
+# Archivos de configuración sensibles
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# IDEs
+.vscode/
+.idea/
+.cursor/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+
+# Cache
+.turbo/
+.angular/
+node_modules/.cache
