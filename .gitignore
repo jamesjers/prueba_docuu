@@ -22,6 +22,13 @@ apps/frontend/PROBLEMA_PROXY.md
 apps/frontend/SOLUCION_PROXY_IMPLEMENTADA.md
 apps/frontend/TESTS_IMPLEMENTADOS.md
 
+# Ignorar archivos markdown de documentación dentro de backend y frontend
+apps/backend/*.md
+apps/backend/**/*.md
+apps/frontend/*.md
+apps/frontend/**/*.md
+
+
 # Archivo temporal
 tatus
 
