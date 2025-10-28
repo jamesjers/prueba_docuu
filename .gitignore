@@ -11,6 +11,10 @@ apps/frontend/IMPLEMENTACION_FRONTEND.md
 apps/frontend/REQUISITOS_CUMPLIDOS.md
 apps/frontend/RESUMEN_IMPLEMENTACION.md
 apps/frontend/GUIA_USO.md
+apps/frontend/EJECUTAR_TESTS.md
+apps/frontend/PROBLEMA_PROXY.md
+apps/frontend/SOLUCION_PROXY_IMPLEMENTADA.md
+apps/frontend/TESTS_IMPLEMENTADOS.md
 
 # Node modules
 node_modules/
