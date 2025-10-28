@@ -7,6 +7,12 @@ apps/backend/TESTS_RESULTS.md
 apps/backend/REQUISITOS_CUMPLIDOS.md
 apps/backend/PROTECCION_RUTAS.md
 apps/backend/TESTS_FINALES.md
+apps/backend/CRITERIOS_ACEPTACION.md
+apps/backend/EJECUCION_FINAL.md
+apps/backend/README_PASO_*.md
+apps/backend/README_RESUMEN*.md
+apps/backend/README_TESTS*.md
+apps/backend/VERIFICACION_REQUISITOS.md
 apps/frontend/IMPLEMENTACION_FRONTEND.md
 apps/frontend/REQUISITOS_CUMPLIDOS.md
 apps/frontend/RESUMEN_IMPLEMENTACION.md
