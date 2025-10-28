@@ -1,0 +1,84 @@
+<div class="order-form-container">
+  <div class="form-header">
+    <h1>{{ isEditMode() ? 'Editar Orden' : 'Nueva Orden' }}</h1>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="loading">
+      <p>Cargando...</p>
+    </div>
+  } @else {
+    <form [formGroup]="orderForm" (ngSubmit)="onSubmit()" class="order-form">
+      <div class="form-group">
+        <label for="client_name">Nombre del Cliente *</label>
+        <input
+          id="client_name"
+          type="text"
+          formControlName="client_name"
+          placeholder="Ingrese el nombre del cliente"
+          [class.error]="orderForm.get('client_name')?.invalid && orderForm.get('client_name')?.touched"
+        />
+        @if (orderForm.get('client_name')?.invalid && orderForm.get('client_name')?.touched) {
+          <span class="error-text">{{ clientNameError }}</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="description">Descripción *</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          rows="4"
+          placeholder="Ingrese una descripción de la orden"
+          [class.error]="orderForm.get('description')?.invalid && orderForm.get('description')?.touched"
+        ></textarea>
+        @if (orderForm.get('description')?.invalid && orderForm.get('description')?.touched) {
+          <span class="error-text">{{ descriptionError }}</span>
+        }
+        <div class="char-count">
+          {{ orderForm.get('description')?.value?.length || 0 }} / 500 caracteres
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="status">Estado *</label>
+        <select
+          id="status"
+          formControlName="status"
+          [class.error]="orderForm.get('status')?.invalid && orderForm.get('status')?.touched"
+        >
+          <option value="pending">Pendiente</option>
+          <option value="in_progress">En Progreso</option>
+          <option value="completed">Completada</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="delivery_date">Fecha de Entrega *</label>
+        <input
+          id="delivery_date"
+          type="date"
+          formControlName="delivery_date"
+          [class.error]="orderForm.get('delivery_date')?.invalid && orderForm.get('delivery_date')?.touched"
+        />
+        @if (orderForm.get('delivery_date')?.invalid && orderForm.get('delivery_date')?.touched) {
+          <span class="error-text">{{ deliveryDateError }}</span>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="cancel()">Cancelar</button>
+        <button type="submit" class="btn-submit" [disabled]="isSaving() || !orderForm.valid">
+          {{ isSaving() ? 'Guardando...' : (isEditMode() ? 'Actualizar' : 'Crear') }}
+        </button>
+      </div>
+    </form>
+  }
+</div>
+
