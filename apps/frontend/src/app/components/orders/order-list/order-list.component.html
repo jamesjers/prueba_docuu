@@ -1,0 +1,109 @@
+<div class="order-list-container">
+  <div class="header">
+    <h1>Gestión de Órdenes</h1>
+    <div class="user-info">
+      <span class="user-name">{{ authService.currentUser()?.name }}</span>
+      <span class="user-role">{{ authService.currentUser()?.role }}</span>
+      <button class="btn-logout" (click)="logout()">Cerrar Sesión</button>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <div class="toolbar">
+    @if (canCreateOrEdit()) {
+      <button class="btn-primary" (click)="createOrder()">Nueva Orden</button>
+    }
+    <button class="btn-secondary" (click)="loadOrders()">Actualizar</button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading">
+      <p>Cargando órdenes...</p>
+    </div>
+  } @else if (orders().length === 0) {
+    <div class="empty">
+      <p>No hay órdenes disponibles</p>
+    </div>
+  } @else {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Fecha de Entrega</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of orders(); track order.id) {
+            <tr>
+              <td>{{ order.client_name }}</td>
+              <td>{{ order.description }}</td>
+              <td>
+                <span [class]="'status-badge ' + getStatusBadgeClass(order.status)">
+                  {{ getStatusLabel(order.status) }}
+                </span>
+              </td>
+              <td>{{ order.delivery_date | date:'dd/MM/yyyy' }}</td>
+              <td class="actions">
+                <button class="btn-icon view" (click)="viewOrder(order)" title="Ver Detalle">
+                  👁️
+                </button>
+                @if (canCreateOrEdit()) {
+                  <button class="btn-icon edit" (click)="editOrder(order)" title="Editar">
+                    ✏️
+                  </button>
+                }
+                @if (canDelete()) {
+                  <button class="btn-icon delete" (click)="deleteOrder(order)" title="Eliminar">
+                    🗑️
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Paginación -->
+    @if (total() > perPage()) {
+      <div class="pagination">
+        <button 
+          class="btn-page" 
+          [disabled]="currentPage() === 1"
+          (click)="goToPage(currentPage() - 1)">
+          « Anterior
+        </button>
+        
+        @for (page of getPageNumbers(); track page) {
+          <button 
+            class="btn-page" 
+            [class.active]="page === currentPage()"
+            (click)="goToPage(page)">
+            {{ page }}
+          </button>
+        }
+        
+        <button 
+          class="btn-page" 
+          [disabled]="currentPage() === lastPage()"
+          (click)="goToPage(currentPage() + 1)">
+          Siguiente »
+        </button>
+        
+        <span class="pagination-info">
+          Página {{ currentPage() }} de {{ lastPage() }} (Total: {{ total() }})
+        </span>
+      </div>
+    }
+  }
+</div>
+

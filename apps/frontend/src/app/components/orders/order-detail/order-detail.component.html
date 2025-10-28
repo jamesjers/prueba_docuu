@@ -1,0 +1,80 @@
+<div class="order-detail-container">
+  <div class="header">
+    <h1>Detalle de Orden</h1>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="loading">
+      <p>Cargando...</p>
+    </div>
+  } @else if (order()) {
+    <div class="order-card">
+      <div class="card-header">
+        <h2>Información de la Orden</h2>
+        @if (canEdit()) {
+          <button class="btn-edit" (click)="editOrder()">
+            ✏️ Editar
+          </button>
+        }
+      </div>
+
+      <div class="order-info">
+        <div class="info-group">
+          <div class="info-label">ID de Orden</div>
+          <div class="info-value">#{{ order()!.id }}</div>
+        </div>
+
+        <div class="info-group">
+          <div class="info-label">Nombre del Cliente</div>
+          <div class="info-value">{{ order()!.client_name }}</div>
+        </div>
+
+        <div class="info-group">
+          <div class="info-label">Descripción</div>
+          <div class="info-value">{{ order()!.description }}</div>
+        </div>
+
+        <div class="info-group">
+          <div class="info-label">Estado</div>
+          <div class="info-value">
+            <span [class]="'status-badge ' + getStatusBadgeClass(order()!.status)">
+              {{ getStatusLabel(order()!.status) }}
+            </span>
+          </div>
+        </div>
+
+        <div class="info-group">
+          <div class="info-label">Fecha de Entrega</div>
+          <div class="info-value">{{ order()!.delivery_date | date:'dd/MM/yyyy' }}</div>
+        </div>
+
+        @if (order()!.created_at) {
+          <div class="info-group">
+            <div class="info-label">Fecha de Creación</div>
+            <div class="info-value">{{ order()!.created_at | date:'dd/MM/yyyy HH:mm' }}</div>
+          </div>
+        }
+
+        @if (order()!.updated_at && order()!.updated_at !== order()!.created_at) {
+          <div class="info-group">
+            <div class="info-label">Última Actualización</div>
+            <div class="info-value">{{ order()!.updated_at | date:'dd/MM/yyyy HH:mm' }}</div>
+          </div>
+        }
+      </div>
+
+      <div class="card-footer">
+        <button class="btn-back" (click)="goBack()">
+          ← Volver al Listado
+        </button>
+      </div>
+    </div>
+  }
+</div>
+

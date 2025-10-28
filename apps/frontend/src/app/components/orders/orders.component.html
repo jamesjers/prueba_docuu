@@ -1,0 +1,78 @@
+<div class="orders-container">
+  <div class="header">
+    <h1>Gestión de Órdenes</h1>
+    <div class="user-info">
+      <span class="user-name">{{ authService.currentUser()?.name }}</span>
+      <span class="user-role">{{ authService.currentUser()?.role }}</span>
+      <button class="btn-logout" (click)="logout()">Cerrar Sesión</button>
+    </div>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <div class="toolbar">
+    @if (canCreateOrEdit()) {
+      <button class="btn-primary" (click)="createOrder()">Nueva Orden</button>
+    }
+    <button class="btn-secondary" (click)="loadOrders()">Actualizar</button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading">
+      <p>Cargando órdenes...</p>
+    </div>
+  } @else if (orders().length === 0) {
+    <div class="empty">
+      <p>No hay órdenes disponibles</p>
+    </div>
+  } @else {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Número</th>
+            <th>Descripción</th>
+            <th>Total</th>
+            <th>Estado</th>
+            <th>Creado por</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of orders(); track order.id) {
+            <tr>
+              <td>{{ order.order_number }}</td>
+              <td>{{ order.description }}</td>
+              <td>${{ order.total }}</td>
+              <td>
+                <span class="status-badge status-{{ order.status }}">
+                  {{ order.status }}
+                </span>
+              </td>
+              <td>{{ order.created_by }}</td>
+              <td>{{ order.created_at | date:'short' }}</td>
+              <td class="actions">
+                @if (canCreateOrEdit()) {
+                  <button class="btn-icon" (click)="editOrder(order)" title="Editar">
+                    ✏️
+                  </button>
+                }
+                @if (canDelete()) {
+                  <button class="btn-icon delete" (click)="deleteOrder(order)" title="Eliminar">
+                    🗑️
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
