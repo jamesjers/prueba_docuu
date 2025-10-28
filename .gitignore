@@ -7,6 +7,7 @@ apps/backend/TESTS_RESULTS.md
 apps/backend/REQUISITOS_CUMPLIDOS.md
 apps/backend/PROTECCION_RUTAS.md
 apps/backend/TESTS_FINALES.md
+apps/backend/README_PASO_*.md
 apps/frontend/IMPLEMENTACION_FRONTEND.md
 apps/frontend/REQUISITOS_CUMPLIDOS.md
 apps/frontend/RESUMEN_IMPLEMENTACION.md
@@ -16,6 +17,10 @@ apps/frontend/PROBLEMA_PROXY.md
 apps/frontend/SOLUCION_PROXY_IMPLEMENTADA.md
 apps/frontend/TESTS_IMPLEMENTADOS.md
 tatus
+
+# READMEs de documentación
+README*.md
+*.md
 
 # Node modules
 node_modules/
